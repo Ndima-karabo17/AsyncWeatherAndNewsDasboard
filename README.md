@@ -44,32 +44,21 @@ npm install
 ### Running Each Version
 
 ```bash
-# Callback version
-npm run dev:callback
 
-# Promise version
-npm run dev:promise
-
-# Async/Await version
-npm run dev:async
 ```
+npm run dev
+
+
+## Run this endpoints in powershell to test
+
+- GET /weather returns current temperature, feels like, humidity and description
+- GET /news returns top 5 South African headlines with source and publish date
+- GET /all fetches weather and news concurrently using Promise.all
+- API keys and URLs loaded from .env via dotenv
+- Run with: npm run dev
 
 ---
 
-## Project Structure
-
-```
-src/
-├── versions/
-│   ├── callbackVersion.ts   # Callback-based async
-│   ├── promiseVersion.ts    # Promise chaining
-│   └── asyncAwaitVersion.ts # Async/await
-└── utils/
-    ├── fetchWeather.ts      # Weather API helper
-    └── fetchNews.ts         # News API helper
-```
-
----
 
 ## Key Concepts
 
