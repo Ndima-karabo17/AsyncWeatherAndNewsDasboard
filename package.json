@@ -1,25 +1,22 @@
 {
-  "name": "asynctemplate",
+  "name": "async-patterns",
   "version": "1.0.0",
+  "description": "Demonstrating async patterns in TypeScript: callbacks, promises, and async/await",
   "type": "module",
-  "main": "index.js",
   "scripts": {
-    "start:callback": "ts-node src/callbackVersion.ts",
-    "start:promise": "ts-node src/promiseVersion.ts",
-    "start:async": "ts-node src/asyncAwaitVersion.ts",
-    "build": "tsc",
-    "start": "ts-node src/asyncAwaitVersion.ts"
+    "dev": "tsx src/server.ts",
+    "dev:callback": "tsx src/versions/callbackVersion.ts",
+    "dev:promise": "tsx src/versions/promiseVersion.ts",
+    "dev:async": "tsx src/versions/asyncAwaitVersion.ts",
+    "build": "tsc"
   },
-  "author": "",
-  "license": "ISC",
-  "description": "Async patterns with weather + news APIs",
   "dependencies": {
-    "@types/node": "^24.9.1",
-    "axios": "^1.12.2",
-    "node-fetch": "^3.3.2"
+    "dotenv": "^16.0.0",
+    "node-fetch": "^3.0.0"
   },
   "devDependencies": {
-    "ts-node": "^10.9.2",
-    "typescript": "^5.9.3"
+    "tsx": "^4.0.0",
+    "typescript": "^5.0.0",
+    "@types/node": "^20.0.0"
   }
 }

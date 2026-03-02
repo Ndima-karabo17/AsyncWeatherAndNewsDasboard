@@ -1,19 +1,50 @@
+import dotenv from 'dotenv';
 
+// Load environment variables from .env file
+dotenv.config();
 
+/**
+ * Promise Version
+ * Demonstrates async operations using Promises — a cleaner alternative to callbacks.
+ * Promises represent a value that will be available in the future (resolved or rejected).
+ * Also demonstrates Promise.all() and Promise.race() for concurrent requests.
+ */
+
+// Returns a Promise that resolves with weather data for the configured city
 function fetchWeather(): Promise<any> {
-    const url = `https://api.openweathermap.org/data/2.5/weather?q=polokwane&appid=2af682340b186e44c1923720521ab60f&units=metric`;
+    const apiKey = process.env.WEATHER_API_KEY;
+    const city = process.env.WEATHER_CITY;
+    const baseUrl = process.env.WEATHER_URL;
+
+    if (!apiKey || !city || !baseUrl) {
+        return Promise.reject(new Error('Missing weather environment variables. Check your .env file.'));
+    }
+
+    // Build URL from env variables and fetch; .then() chains handle each step
+    const url = `${baseUrl}?q=${city}&appid=${apiKey}&units=metric`;
     return fetch(url).then(res => res.json());
 }
 
+// Returns a Promise that resolves with top news headlines for the configured country
 function fetchNews(): Promise<any> {
-    const url = `https://newsapi.org/v2/top-headlines?country=za&apiKey=68105cb270cf40c9ab8d187aa8896758`;
+    const apiKey = process.env.NEWS_API_KEY;
+    const country = process.env.NEWS_COUNTRY;
+    const baseUrl = process.env.NEWS_URL;
+
+    if (!apiKey || !country || !baseUrl) {
+        return Promise.reject(new Error('Missing news environment variables. Check your .env file.'));
+    }
+
+    const url = `${baseUrl}?country=${country}&apiKey=${apiKey}`;
     return fetch(url).then(res => res.json());
 }
 
+// --- Sequential with .then() chaining ---
+// Fetch weather first, then fetch news after weather resolves
 fetchWeather()
     .then(weather => {
-        console.log('Weather:', weather.main.temp, '°C');
-        return fetchNews();
+        console.log('Weather in Polokwane:', weather.main.temp, '°C');
+        return fetchNews(); // return next promise to chain it
     })
     .then(news => {
         console.log('Top 3 News Headlines:');
@@ -21,18 +52,25 @@ fetchWeather()
             console.log(`${index + 1}. ${article.title}`);
         });
     })
-    .catch(err => console.error('Error:', err.message));
+    .catch(err => console.error('Error:', err.message)); // single catch handles any error in the chain
 
 
+// --- Promise.all() ---
+// Runs both requests concurrently and waits for ALL to resolve
+// Faster than sequential since both requests run at the same time
 Promise.all([fetchWeather(), fetchNews()])
     .then(([weather, news]) => {
-        console.log('\n[Promise.all]');
+        console.log('\n[Promise.all] — Both resolved:');
         console.log('Weather:', weather.main.temp, '°C');
         console.log('News:', news.articles.slice(0, 3).map((n: any) => n.title));
     });
 
+
+// --- Promise.race() ---
+// Runs both requests concurrently and resolves as soon as the FIRST one settles
+// Useful for timeouts or getting the fastest available response
 Promise.race([fetchWeather(), fetchNews()])
     .then(result => {
-        console.log('\n[Promise.race]');
-        console.log('Fastest response:', result);
+        console.log('\n[Promise.race] — Fastest response:');
+        console.log(result);
     });
